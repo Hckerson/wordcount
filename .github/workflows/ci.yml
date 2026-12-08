@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+
+jobs:
+  check:
+    name: vet · lint · test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: go vet ./...
+      - run: go tool -modfile=tools.mod golangci-lint run
+      - run: go run ./tools/lint
+      - run: go test -race ./...
+      - run: go build ./...
