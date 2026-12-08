@@ -1,0 +1,11 @@
+/wordcount
+/bin
+/tmp
+/dist
+*.exe
+*.test
+*.out
+*.log
+*.prof
+
+.env
